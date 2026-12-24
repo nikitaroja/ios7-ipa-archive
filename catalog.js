@@ -15,9 +15,27 @@
     status.appendChild(link);
   }
 
-  function minimumIOS(body) {
-    var match = /(?:^|\n)\s*Minimum iOS:\s*([^\r\n]+)/i.exec(body || "");
-    return match ? match[1].replace(/^\s+|\s+$/g, "") : "Not specified";
+  function metadataForAsset(body, assetName) {
+    var lines = (body || "").split(/\r?\n/);
+    var pattern = /^\s*#(.+?)\s+minios-([^\s]+)\s+ver-([^\s]+)\s+name-(.*?)\s*$/i;
+    var match;
+    var i;
+
+    for (i = 0; i < lines.length; i += 1) {
+      match = pattern.exec(lines[i]);
+      if (match && match[1] === assetName && match[4].replace(/^\s+|\s+$/g, "")) {
+        return {
+          name: match[4].replace(/^\s+|\s+$/g, ""),
+          minimumIOS: match[2],
+          version: match[3]
+        };
+      }
+    }
+    return {
+      name: assetName.replace(/\.ipa$/i, ""),
+      minimumIOS: "Not specified",
+      version: "Not specified"
+    };
   }
 
   function addText(parent, tag, text) {
@@ -34,8 +52,11 @@
     var release;
     var asset;
     var card;
-    var title;
+    var metadata;
+    var details;
+    var filename;
     var link;
+    var download;
 
     for (i = 0; i < releases.length; i += 1) {
       release = releases[i];
@@ -54,13 +75,21 @@
         }
         card = document.createElement("div");
         card.className = "app";
-        title = release.name || asset.name.replace(/\.ipa$/i, "");
-        addText(card, "h3", title);
-        addText(card, "p", "Minimum iOS: " + minimumIOS(release.body));
+        metadata = metadataForAsset(release.body, asset.name);
+        addText(card, "h3", metadata.name);
+        filename = addText(card, "p", asset.name);
+        filename.className = "app-filename";
+        details = addText(card, "p", "");
+        details.className = "app-meta";
+        addText(details, "span", "Minimum iOS " + metadata.minimumIOS);
+        addText(details, "span", "Version " + metadata.version);
         link = document.createElement("a");
+        link.className = "download-link";
         link.href = asset.browser_download_url;
         link.appendChild(document.createTextNode("Download .ipa"));
-        addText(card, "p", "").appendChild(link);
+        download = addText(card, "p", "");
+        download.className = "app-download";
+        download.appendChild(link);
         list.appendChild(card);
         count += 1;
       }

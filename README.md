@@ -8,14 +8,23 @@ GitHub Pages is enabled for this repository and publishes from the `nikitaroja-i
 
 To update the published site, edit the files on that branch and save or push the changes there. To check or change the Pages source, open **Settings → Pages**, choose **Deploy from a branch**, and select `nikitaroja-ios7-ipa-archive-site` and `/(root)`.
 
-## Add an app or IPA
+## Add several IPA files at once
 
 1. Open the repository's **Releases** page and choose **Create a new release**.
-2. Enter a tag and a release title (use the app name as the title).
-3. Attach the `.ipa` file under **Attach binaries**. Its filename should end in `.ipa`.
-4. Add a line such as `Minimum iOS: 7.0` to the release description, then publish the release.
+2. Enter a tag and an optional title for the batch.
+3. Attach all of the `.ipa` files to the release. Keep each filename simple and make a note of it exactly as shown.
+4. In the release description, add one metadata line for each IPA:
 
-That's it: the catalog reads published releases and lists their `.ipa` assets automatically. The displayed app name comes from the release title; when the title is blank, it uses the asset filename. If no minimum iOS version is given, the page says “Not specified.” Use one release per app when apps have different minimum iOS versions. Large IPA files stay in Releases instead of the site source.
+```text
+#example.ipa minios-7.1 ver-1.0 name-Example
+#another-app.ipa minios-8.0 ver-2.3 name-Another App
+```
+
+Replace each filename with the exact attached asset name, and fill in its minimum iOS version, app version, and display name. The name may contain spaces and must be the last field on its line. Publish the release; the website will automatically show one download card for each matching IPA. No site files need to be edited.
+
+When updating or adding assets to a release, keep one matching metadata line for every IPA in its description. Lines for files that are not attached are ignored. Assets without a matching line still appear using the filename, with version details marked “Not specified.”
+
+Large IPA files stay in Releases instead of the site source. If the catalog cannot load in an older browser, use its direct link to browse files on GitHub Releases.
 
 The catalog uses a small ES5 JavaScript file and the GitHub Releases API. If an older browser cannot load the catalog or JavaScript is disabled, the page includes a direct link to browse and download files from GitHub Releases.
 
