@@ -3,8 +3,12 @@
   var releasesUrl = "https://api.github.com/repos/" + repository + "/releases?per_page=100";
   var list = document.getElementById("app-list");
   var status = document.getElementById("catalog-status");
+  var search = document.getElementById("catalog-search");
+  var clearSearch = document.getElementById("clear-search");
+  var summary = document.getElementById("search-summary");
   var releases = [];
   var page = 1;
+  var groups = [];
 
   function setStatus(message) {
     status.innerHTML = "";
@@ -45,18 +49,102 @@
     return element;
   }
 
+  function compareNames(left, right) {
+    var leftLower = left.toLowerCase();
+    var rightLower = right.toLowerCase();
+    if (leftLower < rightLower) {
+      return -1;
+    }
+    if (leftLower > rightLower) {
+      return 1;
+    }
+    if (left < right) {
+      return -1;
+    }
+    if (left > right) {
+      return 1;
+    }
+    return 0;
+  }
+
+  function findGroup(name) {
+    var key = name.toLowerCase();
+    var i;
+    for (i = 0; i < groups.length; i += 1) {
+      if (groups[i].key === key) {
+        return groups[i];
+      }
+    }
+    return null;
+  }
+
+  function matches(entry, query) {
+    return entry.groupName.toLowerCase().indexOf(query) !== -1 ||
+      entry.fileName.toLowerCase().indexOf(query) !== -1 ||
+      entry.minimumIOS.toLowerCase().indexOf(query) !== -1 ||
+      entry.version.toLowerCase().indexOf(query) !== -1;
+  }
+
+  function filterCatalog() {
+    var query = search.value.replace(/^\s+|\s+$/g, "").toLowerCase();
+    var visibleFiles = 0;
+    var visibleGroups = 0;
+    var i;
+    var j;
+    var group;
+    var entry;
+    var showEntry;
+
+    for (i = 0; i < groups.length; i += 1) {
+      group = groups[i];
+      var groupVisible = 0;
+      for (j = 0; j < group.entries.length; j += 1) {
+        entry = group.entries[j];
+        showEntry = !query || matches(entry, query);
+        entry.element.style.display = showEntry ? "" : "none";
+        if (showEntry) {
+          groupVisible += 1;
+          visibleFiles += 1;
+        }
+      }
+      group.element.style.display = groupVisible ? "" : "none";
+      if (groupVisible) {
+        visibleGroups += 1;
+      }
+    }
+
+    if (visibleFiles === 0) {
+      summary.innerHTML = query ? "No apps or IPA files match your search." : "No IPA files found.";
+    } else {
+      summary.innerHTML = "Showing " + visibleFiles + (visibleFiles === 1 ? " IPA file" : " IPA files") +
+        " in " + visibleGroups + (visibleGroups === 1 ? " app." : " apps.");
+    }
+  }
+
+  function addEvent(element, eventName, handler) {
+    if (element.addEventListener) {
+      element.addEventListener(eventName, handler, false);
+    } else if (element.attachEvent) {
+      element.attachEvent("on" + eventName, handler);
+    }
+  }
+
   function render() {
     var count = 0;
     var i;
     var j;
     var release;
     var asset;
-    var card;
     var metadata;
+    var group;
+    var entry;
+    var card;
+    var heading;
+    var listElement;
+    var fileName;
     var details;
-    var filename;
-    var link;
     var download;
+    var link;
 
     for (i = 0; i < releases.length; i += 1) {
       release = releases[i];
@@ -70,34 +158,89 @@
           continue;
         }
 
-        if (count === 0) {
-          list.removeChild(status);
-        }
-        card = document.createElement("div");
-        card.className = "app";
         metadata = metadataForAsset(release.body, asset.name);
-        addText(card, "h3", metadata.name);
-        filename = addText(card, "p", asset.name);
-        filename.className = "app-filename";
-        details = addText(card, "p", "");
-        details.className = "app-meta";
-        addText(details, "span", "Minimum iOS " + metadata.minimumIOS);
-        addText(details, "span", "Version " + metadata.version);
-        link = document.createElement("a");
-        link.className = "download-link";
-        link.href = asset.browser_download_url;
-        link.appendChild(document.createTextNode("Download .ipa"));
-        download = addText(card, "p", "");
-        download.className = "app-download";
-        download.appendChild(link);
-        list.appendChild(card);
+        group = findGroup(metadata.name);
+        if (!group) {
+          group = {
+            key: metadata.name.toLowerCase(),
+            name: metadata.name,
+            entries: [],
+            element: null
+          };
+          groups.push(group);
+        }
+        entry = {
+          groupName: metadata.name,
+          fileName: asset.name,
+          minimumIOS: metadata.minimumIOS,
+          version: metadata.version,
+          url: asset.browser_download_url,
+          element: null
+        };
+        group.entries.push(entry);
         count += 1;
       }
     }
 
     if (count === 0) {
       setStatus("No IPA files found yet.");
+      summary.innerHTML = "Search is available when IPA files are added.";
+      return;
     }
+
+    list.removeChild(status);
+    groups.sort(function (left, right) {
+      return compareNames(left.name, right.name);
+    });
+
+    for (i = 0; i < groups.length; i += 1) {
+      group = groups[i];
+      group.entries.sort(function (left, right) {
+        return compareNames(left.fileName, right.fileName);
+      });
+
+      card = document.createElement("div");
+      card.className = "app-group";
+      heading = addText(card, "h3", group.name);
+      heading.className = "app-group-title";
+      listElement = document.createElement("ul");
+      listElement.className = "ipa-list";
+
+      for (j = 0; j < group.entries.length; j += 1) {
+        entry = group.entries[j];
+        entry.element = document.createElement("li");
+        entry.element.className = "ipa-entry";
+        fileName = addText(entry.element, "span", entry.fileName);
+        fileName.className = "ipa-filename";
+        details = addText(entry.element, "span", "iOS " + entry.minimumIOS + " / Version " + entry.version);
+        details.className = "ipa-details";
+        link = document.createElement("a");
+        link.className = "download-link";
+        link.href = entry.url;
+        link.appendChild(document.createTextNode("Download"));
+        download = document.createElement("span");
+        download.className = "ipa-download";
+        download.appendChild(link);
+        entry.element.appendChild(download);
+        listElement.appendChild(entry.element);
+      }
+
+      card.appendChild(listElement);
+      group.element = card;
+      list.appendChild(card);
+    }
+
+    search.disabled = false;
+    clearSearch.disabled = false;
+    addEvent(search, "input", filterCatalog);
+    addEvent(search, "keyup", filterCatalog);
+    addEvent(search, "change", filterCatalog);
+    addEvent(clearSearch, "click", function () {
+      search.value = "";
+      filterCatalog();
+      search.focus();
+    });
+    filterCatalog();
   }
 
   function loadPage() {
@@ -136,7 +279,8 @@
     currentRequest.send(null);
   }
 
-  if (!list || !status || typeof XMLHttpRequest === "undefined" || !window.JSON) {
+  if (!list || !status || !search || !clearSearch || !summary ||
+      typeof XMLHttpRequest === "undefined" || !window.JSON) {
     return;
   }
   loadPage();

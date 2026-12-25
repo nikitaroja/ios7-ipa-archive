@@ -60,15 +60,74 @@ h2 {
   color: #5b6a79;
 }
 
-.app-list {
-  margin-top: 24px;
+.search-panel {
+  margin: 22px 0 26px;
+  padding: 18px;
+  border: 1px solid #d7dfe8;
+  -webkit-border-radius: 3px;
+  border-radius: 3px;
+  background: #e9eef4;
 }
 
-.app {
+.search-panel label {
+  display: block;
+  margin-bottom: 7px;
+  color: #203752;
+  font-weight: bold;
+}
+
+.search-panel input {
+  width: 65%;
+  max-width: 520px;
+  padding: 10px;
+  border: 1px solid #b9c6d3;
+  -webkit-border-radius: 3px;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #263445;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+}
+
+.search-panel input:focus {
+  border-color: #3982b7;
+  outline: 1px solid #3982b7;
+}
+
+.search-panel button {
+  margin-left: 6px;
+  padding: 10px 14px;
+  border: 1px solid #174e7c;
+  -webkit-border-radius: 3px;
+  border-radius: 3px;
+  background: #1b659e;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.search-panel button:disabled {
+  border-color: #8797a8;
+  background: #8797a8;
+  cursor: default;
+}
+
+.search-summary {
+  margin: 8px 0 0;
+  color: #5b6a79;
+  font-size: 13px;
+}
+
+.app-list {
+  margin-top: 0;
+}
+
+.app-group {
   margin: 0 0 16px;
-  padding: 20px;
+  padding: 0;
   border: 1px solid #d7dfe8;
-  border-left: 4px solid #4a93c6;
   -webkit-border-radius: 3px;
   border-radius: 3px;
   background: #ffffff;
@@ -76,39 +135,48 @@ h2 {
   box-shadow: 0 2px 5px #e1e6ec;
 }
 
-.app h3 {
+.app-group-title {
   margin: 0;
+  padding: 14px 18px;
+  border-bottom: 1px solid #d7dfe8;
+  border-left: 4px solid #4a93c6;
   color: #203752;
   font-size: 20px;
 }
 
-.app-filename {
-  margin: 2px 0 12px;
-  color: #728091;
-  font-size: 13px;
-  overflow-wrap: break-word;
+.ipa-list {
+  margin: 0;
+  padding: 0 18px;
+  list-style: none;
+}
+
+.ipa-entry {
+  padding: 13px 0;
+  border-bottom: 1px solid #e7ecf1;
+}
+
+.ipa-entry:last-child {
+  border-bottom: 0;
+}
+
+.ipa-filename {
+  display: block;
+  margin-bottom: 3px;
+  color: #263445;
+  font-weight: bold;
   word-wrap: break-word;
 }
 
-.app-meta {
-  margin: 0 0 16px;
-}
-
-.app-meta span {
+.ipa-details {
   display: inline-block;
-  margin: 0 8px 4px 0;
-  padding: 4px 9px;
-  border: 1px solid #dce5ed;
-  -webkit-border-radius: 3px;
-  border-radius: 3px;
-  background: #f4f7fa;
-  color: #40566c;
+  margin-right: 12px;
+  color: #728091;
   font-size: 13px;
-  font-weight: bold;
 }
 
-.app-download {
-  margin: 0;
+.ipa-download {
+  display: inline-block;
+  margin-top: 7px;
 }
 
 a {
@@ -136,6 +204,11 @@ a:visited {
   background: #174e7c;
 }
 
+.download-link:focus,
+.search-panel button:focus {
+  outline: 2px solid #3982b7;
+}
+
 .empty,
 .note {
   padding: 16px;
@@ -161,4 +234,17 @@ a:visited {
   margin-top: 32px;
   color: #728091;
   font-size: 13px;
+}
+
+@media screen and (max-width: 520px) {
+  .search-panel input {
+    width: 95%;
+    max-width: none;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+
+  .search-panel button {
+    margin: 8px 0 0;
+  }
 }

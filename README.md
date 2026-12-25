@@ -20,7 +20,7 @@ To update the published site, edit the files on that branch and save or push the
 #another-app.ipa minios-8.0 ver-2.3 name-Another App
 ```
 
-Replace each filename with the exact attached asset name, and fill in its minimum iOS version, app version, and display name. The name may contain spaces and must be the last field on its line. Publish the release; the website will automatically show one download card for each matching IPA. No site files need to be edited.
+Replace each filename with the exact attached asset name, and fill in its minimum iOS version, app version, and display name. The name may contain spaces and must be the last field on its line. Publish the release; the website will automatically show the IPA under its app name. If multiple lines use the same `name-` value (case-insensitive), their IPA files are grouped together in one app section. Group names and IPA filenames are sorted alphabetically. Use the search box to filter by app name, IPA filename, minimum iOS version, or app version. No site files need to be edited.
 
 When updating or adding assets to a release, keep one matching metadata line for every IPA in its description. Lines for files that are not attached are ignored. Assets without a matching line still appear using the filename, with version details marked “Not specified.”
 
