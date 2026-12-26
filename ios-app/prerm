@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ "$1" = "remove" ]; then
+    /bin/launchctl unload /Library/LaunchDaemons/org.nikita.ipa-archive-installer.plist 2>/dev/null || true
+fi
+exit 0

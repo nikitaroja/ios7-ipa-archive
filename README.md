@@ -29,3 +29,7 @@ Large IPA files stay in Releases instead of the site source. If the catalog cann
 The catalog uses a small ES5 JavaScript file and the GitHub Releases API. If an older browser cannot load the catalog or JavaScript is disabled, the page includes a direct link to browse and download files from GitHub Releases.
 
 The page only hosts links and files. Whether an IPA runs or can be installed depends on its compatibility, signature, and the device.
+
+## iOS installer app
+
+The experimental jailbreak app source and Theos package files are in [`ios-app/`](ios-app/README.md). It is separate from the Pages website and depends on the official AppSync Unified and `appinst` packages.

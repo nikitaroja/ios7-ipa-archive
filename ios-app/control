@@ -1,0 +1,8 @@
+Package: org.nikita.ipa-archive
+Name: iOS 7 iPA Nikita's Archive
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: Browse, queue, and install apps from Nikita's IPA archive.
+Maintainer: Nikita Roja
+Section: Applications
+Depends: firmware (>= 5.0), ai.akemi.appsyncunified, ai.akemi.appinst
