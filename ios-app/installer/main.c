@@ -167,7 +167,7 @@ static int install_request(int client) {
             _exit(127);
         }
         close(output_pipe[1]);
-        execl("/usr/bin/appinst", "appinst", path, (char *)NULL);
+        execl("/usr/bin/ipainstaller", "ipainstaller", path, (char *)NULL);
         exec_error = errno;
         write_all(exec_pipe[1], (const char *)&exec_error, sizeof(exec_error));
         close(exec_pipe[1]);
@@ -217,7 +217,7 @@ static int install_request(int client) {
         output_length--;
     }
     if (output_truncated) {
-        static const char truncated[] = "\n[appinst output truncated]";
+        static const char truncated[] = "\n[installer output truncated]";
         size_t marker_length = sizeof(truncated) - 1;
         if (marker_length < sizeof(output) - 1) {
             if (output_length > sizeof(output) - 1 - marker_length) {
@@ -236,7 +236,7 @@ static int install_request(int client) {
     if (exec_error_offset == sizeof(exec_error)) {
         char response[64];
         int response_length = snprintf(response, sizeof(response),
-                                       "ERR appinst-exec %d\n", exec_error);
+                                       "ERR installer-exec %d\n", exec_error);
         if (response_length > 0) {
             write_all(client, response, (size_t)response_length);
         }
@@ -253,7 +253,7 @@ static int install_request(int client) {
         installer_exit_code = WEXITSTATUS(status);
         char response[64];
         int response_length = snprintf(response, sizeof(response),
-                                       "ERR appinst-exit %d\n", installer_exit_code);
+                                       "ERR installer-exit %d\n", installer_exit_code);
         if (response_length > 0) {
             write_all(client, response, (size_t)response_length);
         }
@@ -264,7 +264,7 @@ static int install_request(int client) {
     } else if (received >= 0 && WIFSIGNALED(status)) {
         char response[64];
         int response_length = snprintf(response, sizeof(response),
-                                       "ERR appinst-signal %d\n", WTERMSIG(status));
+                                       "ERR installer-signal %d\n", WTERMSIG(status));
         if (response_length > 0) {
             write_all(client, response, (size_t)response_length);
         }
@@ -273,7 +273,7 @@ static int install_request(int client) {
             write_all(client, "\n", 1);
         }
     } else {
-        write_all(client, "ERR appinst-status\n", 19);
+        write_all(client, "ERR installer-status\n", 21);
     }
     return -1;
 }

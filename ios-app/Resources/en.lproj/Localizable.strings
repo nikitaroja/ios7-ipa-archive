@@ -21,11 +21,11 @@
 "QUEUE_COMPLETE" = "The install queue is complete.";
 "INSTALL_FAILED" = "Installation failed";
 "INSTALL_FAILED_CODE" = "Installer service error (%ld).";
-"APPINST_EXEC_ERROR" = "Could not execute /usr/bin/appinst (system error %ld). Check that the file exists and is executable; this does not indicate an AppSync issue.";
-"APPINST_EXIT_CODE" = "appinst failed with exit code %ld.\nOutput:\n%@";
-"APPINST_NO_OUTPUT" = "appinst did not provide diagnostic output.";
-"APPINST_SIGNAL" = "appinst stopped unexpectedly (signal %ld).";
-"APPINST_UNKNOWN_FAILURE" = "The installer could not determine why appinst failed. Check the appinst/device logs.";
+"INSTALLER_EXEC_ERROR" = "Could not execute /usr/bin/ipainstaller (system error %ld). Check that IPA Installer Console is installed.";
+"INSTALLER_EXIT_CODE" = "IPA Installer Console failed with exit code %ld.\nOutput:\n%@";
+"INSTALLER_NO_OUTPUT" = "IPA Installer Console did not provide diagnostic output.";
+"INSTALLER_SIGNAL" = "IPA Installer Console stopped unexpectedly (signal %ld).";
+"INSTALLER_UNKNOWN_FAILURE" = "The installer could not determine why IPA Installer Console failed. Check the device logs.";
 "INSTALLER_UNAVAILABLE" = "Installer service is not running. Try restarting the device.";
 "INSTALL_SUCCEEDED" = "Installed";
 "IPA_TOO_LARGE" = "This IPA is larger than the 1 GB limit.";

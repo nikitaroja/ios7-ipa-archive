@@ -221,35 +221,35 @@ static NSString *IPAInstallFailure(NSInteger code) {
 
 - (void)finishInstallResult:(NSDictionary *)result {
     NSString *message = [result objectForKey:@"message"];
-    if ([message hasPrefix:@"ERR appinst-exec "]) {
+    if ([message hasPrefix:@"ERR installer-exec "]) {
         NSString *header = [[message componentsSeparatedByString:@"\n"] objectAtIndex:0];
         NSInteger errorCode = [[[header componentsSeparatedByString:@" "] objectAtIndex:2] integerValue];
-        NSString *failure = [NSString stringWithFormat:IPALocalizedString(@"APPINST_EXEC_ERROR"), (long)errorCode];
+        NSString *failure = [NSString stringWithFormat:IPALocalizedString(@"INSTALLER_EXEC_ERROR"), (long)errorCode];
         [self finish:NO message:failure];
         return;
     }
-    if ([message hasPrefix:@"ERR appinst-exit "]) {
+    if ([message hasPrefix:@"ERR installer-exit "]) {
         NSArray *lines = [message componentsSeparatedByString:@"\n"];
         NSString *header = [lines objectAtIndex:0];
         NSArray *headerParts = [header componentsSeparatedByString:@" "];
         NSInteger exitCode = [[headerParts objectAtIndex:2] integerValue];
         NSString *details = lines.count > 1
             ? [[lines subarrayWithRange:NSMakeRange(1, lines.count - 1)] componentsJoinedByString:@"\n"]
-            : IPALocalizedString(@"APPINST_NO_OUTPUT");
-        NSString *failure = [NSString stringWithFormat:IPALocalizedString(@"APPINST_EXIT_CODE"),
+            : IPALocalizedString(@"INSTALLER_NO_OUTPUT");
+        NSString *failure = [NSString stringWithFormat:IPALocalizedString(@"INSTALLER_EXIT_CODE"),
             (long)exitCode, details];
         [self finish:NO message:failure];
         return;
     }
-    if ([message hasPrefix:@"ERR appinst-signal "]) {
+    if ([message hasPrefix:@"ERR installer-signal "]) {
         NSString *header = [[message componentsSeparatedByString:@"\n"] objectAtIndex:0];
         NSInteger signalCode = [[[header componentsSeparatedByString:@" "] objectAtIndex:2] integerValue];
-        NSString *failure = [NSString stringWithFormat:IPALocalizedString(@"APPINST_SIGNAL"), (long)signalCode];
+        NSString *failure = [NSString stringWithFormat:IPALocalizedString(@"INSTALLER_SIGNAL"), (long)signalCode];
         [self finish:NO message:failure];
         return;
     }
-    if ([message hasPrefix:@"ERR appinst-status"]) {
-        [self finish:NO message:IPALocalizedString(@"APPINST_UNKNOWN_FAILURE")];
+    if ([message hasPrefix:@"ERR installer-status"]) {
+        [self finish:NO message:IPALocalizedString(@"INSTALLER_UNKNOWN_FAILURE")];
         return;
     }
     [self finish:[[result objectForKey:@"success"] boolValue]

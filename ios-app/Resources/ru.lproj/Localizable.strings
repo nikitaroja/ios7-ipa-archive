@@ -21,11 +21,11 @@
 "QUEUE_COMPLETE" = "Очередь установлена.";
 "INSTALL_FAILED" = "Не удалось установить";
 "INSTALL_FAILED_CODE" = "Ошибка службы установщика (%ld).";
-"APPINST_EXEC_ERROR" = "Не удалось запустить /usr/bin/appinst (системная ошибка %ld). Проверьте наличие файла и права на запуск; это не указывает на проблему AppSync.";
-"APPINST_EXIT_CODE" = "appinst завершился с кодом %ld.\nВывод:\n%@";
-"APPINST_NO_OUTPUT" = "appinst не предоставил диагностический вывод.";
-"APPINST_SIGNAL" = "appinst неожиданно остановился (сигнал %ld).";
-"APPINST_UNKNOWN_FAILURE" = "Не удалось определить причину сбоя appinst. Проверьте журналы appinst и устройства.";
+"INSTALLER_EXEC_ERROR" = "Не удалось запустить /usr/bin/ipainstaller (системная ошибка %ld). Проверьте, установлен ли IPA Installer Console.";
+"INSTALLER_EXIT_CODE" = "IPA Installer Console завершился с кодом %ld.\nВывод:\n%@";
+"INSTALLER_NO_OUTPUT" = "IPA Installer Console не предоставил диагностический вывод.";
+"INSTALLER_SIGNAL" = "IPA Installer Console неожиданно остановился (сигнал %ld).";
+"INSTALLER_UNKNOWN_FAILURE" = "Не удалось определить причину сбоя IPA Installer Console. Проверьте журнал устройства.";
 "INSTALLER_UNAVAILABLE" = "Служба установщика не запущена. Попробуйте перезагрузить устройство.";
 "INSTALL_SUCCEEDED" = "Установлено";
 "IPA_TOO_LARGE" = "Размер IPA превышает ограничение 1 ГБ.";

@@ -64,4 +64,4 @@ chmod 755 "$BUILD_DIR/ipa-archive-installer"
 python3 "$ROOT/package_deb.py" \
     --app "$APP" \
     --installer "$BUILD_DIR/ipa-archive-installer" \
-    --output "$ROOT/packages/ru.nikita.ipa-archive_0.0.5_iphoneos-arm.deb"
+    --output "$ROOT/packages/ru.nikita.ipa-archive_0.0.6_iphoneos-arm.deb"

@@ -10,12 +10,12 @@ import tempfile
 
 CONTROL = """Package: ru.nikita.ipa-archive
 Name: iOS 7 iPA Nikita's Archive
-Version: 0.0.5
+Version: 0.0.6
 Architecture: iphoneos-arm
 Description: Browse, queue, and install apps from Nikita's IPA archive.
 Maintainer: Nikita Roja
 Section: Applications
-Depends: firmware (>= 7.0), ai.akemi.appsyncunified, ai.akemi.appinst
+Depends: firmware (>= 7.0), ai.akemi.appsyncunified, com.autopear.installipa
 Icon: https://nikitaroja.github.io/nikitas-repo/ipa-archive.png
 Conflicts: org.nikita.ipa-archive
 Replaces: org.nikita.ipa-archive
