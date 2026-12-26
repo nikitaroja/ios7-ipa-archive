@@ -12,6 +12,20 @@ static NSString *IPAInstallFailure(NSInteger code) {
     return [NSString stringWithFormat:IPALocalizedString(@"INSTALL_FAILED_CODE"), (long)code];
 }
 
+static BOOL IPAInstallerOutputIndicatesSuccess(NSString *output) {
+    NSArray *lines = [output componentsSeparatedByCharactersInSet:[NSCharacterSet newlineCharacterSet]];
+    for (NSString *line in lines) {
+        NSString *trimmed = [line stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+        NSRange installed = [trimmed rangeOfString:@"Installed " options:NSCaseInsensitiveSearch];
+        NSRange success = [trimmed rangeOfString:@" successfully" options:NSCaseInsensitiveSearch];
+        if (installed.location == 0 && success.location != NSNotFound &&
+            success.location > installed.length) {
+            return YES;
+        }
+    }
+    return NO;
+}
+
 @interface IPAInstallOperation ()
 - (void)finish:(BOOL)success message:(NSString *)message;
 - (void)sendFileToInstaller;
@@ -236,6 +250,10 @@ static NSString *IPAInstallFailure(NSInteger code) {
         NSString *details = lines.count > 1
             ? [[lines subarrayWithRange:NSMakeRange(1, lines.count - 1)] componentsJoinedByString:@"\n"]
             : IPALocalizedString(@"INSTALLER_NO_OUTPUT");
+        if (IPAInstallerOutputIndicatesSuccess(details)) {
+            [self finish:YES message:IPALocalizedString(@"INSTALL_SUCCEEDED")];
+            return;
+        }
         NSString *failure = [NSString stringWithFormat:IPALocalizedString(@"INSTALLER_EXIT_CODE"),
             (long)exitCode, details];
         [self finish:NO message:failure];
