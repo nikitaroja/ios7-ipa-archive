@@ -2,18 +2,25 @@
 set -e
 
 TOKEN="/Applications/IPAArchive.app/bridge.token"
-TOKEN_SIZE=0
-if [ -f "$TOKEN" ]; then
-    TOKEN_SIZE=$(/usr/bin/wc -c < "$TOKEN")
+/bin/rm -f "$TOKEN"
+/bin/dd if=/dev/urandom of="$TOKEN" bs=32 count=1 2>/dev/null
+CHOWN_PATH=$(command -v chown 2>/dev/null || true)
+if [ -z "$CHOWN_PATH" ]; then
+    for CANDIDATE in /usr/bin/chown /bin/chown /sbin/chown /usr/sbin/chown; do
+        if [ -x "$CANDIDATE" ]; then
+            CHOWN_PATH="$CANDIDATE"
+            break
+        fi
+    done
 fi
-if [ "$TOKEN_SIZE" -ne 32 ]; then
-    /bin/rm -f "$TOKEN"
-    /bin/dd if=/dev/urandom of="$TOKEN" bs=32 count=1 2>/dev/null
+if [ -z "$CHOWN_PATH" ]; then
+    echo "IPA Archive: chown is required to protect the installer token." >&2
+    exit 1
 fi
-/usr/sbin/chown root:mobile "$TOKEN"
+"$CHOWN_PATH" root:mobile "$TOKEN"
 /bin/chmod 0640 "$TOKEN"
-/bin/launchctl unload /Library/LaunchDaemons/org.nikita.ipa-archive-installer.plist 2>/dev/null || true
-/bin/launchctl load /Library/LaunchDaemons/org.nikita.ipa-archive-installer.plist
+/bin/launchctl unload /Library/LaunchDaemons/ru.nikita.ipa-archive-installer.plist 2>/dev/null || true
+/bin/launchctl load /Library/LaunchDaemons/ru.nikita.ipa-archive-installer.plist
 if [ -x /usr/bin/uicache ]; then
     /usr/bin/uicache -a
 fi

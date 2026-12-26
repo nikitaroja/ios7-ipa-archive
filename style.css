@@ -45,6 +45,42 @@ h1 {
   padding-bottom: 40px;
 }
 
+.app-promo {
+  display: table;
+  width: 100%;
+  margin: 0 0 30px;
+  padding: 18px;
+  border: 1px solid #c8dced;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  background: #e8f3fc;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+.app-promo img {
+  display: table-cell;
+  width: 72px;
+  height: 72px;
+  margin-right: 18px;
+  vertical-align: middle;
+}
+
+.app-promo-copy {
+  display: table-cell;
+  width: 100%;
+  padding-left: 18px;
+  vertical-align: middle;
+}
+
+.app-promo-copy h2 {
+  margin-bottom: 4px;
+}
+
+.app-promo-copy p {
+  margin: 4px 0 8px;
+}
+
 .section-heading {
   margin-bottom: 22px;
 }
@@ -237,6 +273,19 @@ a:visited {
 }
 
 @media screen and (max-width: 520px) {
+  .app-promo {
+    display: block;
+  }
+
+  .app-promo img,
+  .app-promo-copy {
+    display: block;
+  }
+
+  .app-promo-copy {
+    padding: 12px 0 0;
+  }
+
   .search-panel input {
     width: 95%;
     max-width: none;

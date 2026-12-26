@@ -1,11 +1,11 @@
-# IPA Archive for iOS
+# IPA Archive for iOS 7+
 
 An experimental jailbreak app for browsing this repository's Releases, searching apps, queuing IPA files, and installing the queue. The interface is localized in English and Russian; it follows the device language.
 
 ## Device requirements
 
-- Jailbroken iOS 5 or later.
-- An `armv7`, `armv7s`, or `arm64` device. This first build does not include the older `armv6` architecture.
+- Jailbroken iOS 7 or later.
+- An `armv7` device (the initial build targets 32-bit iPads and iPhones).
 - The official AppSync Unified and `appinst` packages. The `.deb` declares these as dependencies; it does not bundle modified copies.
 - Network access to GitHub Releases.
 
@@ -15,18 +15,18 @@ Only install software you are authorized to use and redistribute. AppSync bypass
 
 ## Use
 
-Open **Archive** and tap an IPA to add it to the queue. Switch to **Queue** to review or remove queued files, then tap **Install Queue** and confirm. The app downloads and installs queued files one at a time. The interface and Home Screen name follow the device language; select English or Russian in the device's language settings.
+Open **Archive** and tap an IPA to add it to the queue. Switch to **Queue** to review or remove queued files, tap **Clear Queue** to remove them all, or tap **Install Queue** and confirm. Use **Language** in the bottom toolbar to switch between English and Russian without leaving the app. The interface adapts to iPhone and iPad, including landscape orientation.
 
 ## Build
 
-Build on macOS with Xcode command-line tools and Theos configured:
+Build on macOS with Xcode 16.2 or newer:
 
 ```sh
 cd ios-app
-make package
+./build-deb.sh
 ```
 
-The generated Debian package is placed in `packages/`. Install the `.deb` using a compatible jailbreak package manager, then respring or restart if the package manager asks. The app reads the same published Release metadata format as the website, one line per asset:
+The Xcode `IPAArchivePackage` scheme compiles the app and installer for armv7 with the iOS 7.0 deployment target using Xcode's iOS SDK and creates `packages/ru.nikita.ipa-archive_0.0.3_iphoneos-arm.deb`. Run `./build-deb.sh` or build that scheme in Xcode. Install the `.deb` from [Nikita's APT repository](https://nikitaroja.github.io/nikitas-repo/) using a compatible jailbreak package manager. The app reads the same published Release metadata format as the website, one line per asset:
 
 ```text
 #example.ipa minios-7.1 ver-1.0 name-Example
@@ -34,6 +34,4 @@ The generated Debian package is placed in `packages/`. Install the `.deb` using 
 
 ## Prototype status
 
-This source is an initial prototype, not a tested release. It has not been built with an iOS 5 SDK or tested on a jailbroken device. The modern Xcode SDK alone does not verify old-device compatibility. Test the package on a spare compatible device before distributing it.
-
-The current development machine has Xcode 16.2 but no Theos installation or legacy iOS SDK. A temporary armv7 link with its iOS 18 SDK raised the minimum supported OS to iOS 7, so it cannot validate the requested iOS 5 minimum; no `.deb` has been produced from this checkout.
+This source is an initial prototype and has not been tested on a jailbroken iPad. Test it on a spare compatible device before distributing it.

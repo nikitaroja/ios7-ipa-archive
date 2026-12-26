@@ -1,6 +1,10 @@
 "ARCHIVE" = "Archive";
 "QUEUE" = "Queue";
 "REFRESH" = "Refresh";
+"LANGUAGE" = "Language";
+"CLEAR_QUEUE" = "Clear Queue";
+"CLEAR_QUEUE_CONFIRM" = "Remove all IPA files from the install queue?";
+"CLEAR" = "Clear";
 "INSTALL_QUEUE" = "Install Queue";
 "SEARCH" = "Search apps or IPA files";
 "LOADING" = "Loading apps…";

@@ -1,0 +1,395 @@
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		300000000000000000000001 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 400000000000000000000001 /* main.m */; };
+		300000000000000000000002 /* IPAArchiveAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 400000000000000000000002 /* IPAArchiveAppDelegate.m */; };
+		300000000000000000000003 /* IPAArchiveViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 400000000000000000000003 /* IPAArchiveViewController.m */; };
+		300000000000000000000004 /* IPAInstallOperation.m in Sources */ = {isa = PBXBuildFile; fileRef = 400000000000000000000004 /* IPAInstallOperation.m */; };
+		300000000000000000000005 /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = 400000000000000000000005 /* main.c */; };
+		300000000000000000000006 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 400000000000000000000006 /* UIKit.framework */; };
+		300000000000000000000007 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 400000000000000000000007 /* Foundation.framework */; };
+		300000000000000000000008 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 500000000000000000000001 /* Localizable.strings */; };
+		300000000000000000000009 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 500000000000000000000002 /* InfoPlist.strings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		400000000000000000000001 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		400000000000000000000002 /* IPAArchiveAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = IPAArchiveAppDelegate.m; sourceTree = "<group>"; };
+		400000000000000000000003 /* IPAArchiveViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = IPAArchiveViewController.m; sourceTree = "<group>"; };
+		400000000000000000000004 /* IPAInstallOperation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = IPAInstallOperation.m; sourceTree = "<group>"; };
+		400000000000000000000005 /* main.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = main.c; sourceTree = "<group>"; };
+		400000000000000000000006 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		400000000000000000000007 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		400000000000000000000008 /* IPAArchive.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IPAArchive.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		400000000000000000000009 /* ipa-archive-installer */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "ipa-archive-installer"; sourceTree = BUILT_PRODUCTS_DIR; };
+		400000000000000000000010 /* IPAArchiveAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPAArchiveAppDelegate.h; sourceTree = "<group>"; };
+		400000000000000000000011 /* IPAArchiveViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPAArchiveViewController.h; sourceTree = "<group>"; };
+		400000000000000000000012 /* IPAInstallOperation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPAInstallOperation.h; sourceTree = "<group>"; };
+		400000000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		400000000000000000000014 /* installer/main.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = main.c; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		600000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				300000000000000000000006 /* UIKit.framework in Frameworks */,
+				300000000000000000000007 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		500000000000000000000010 = {
+			isa = PBXGroup;
+			children = (
+				500000000000000000000011 /* App Sources */,
+				500000000000000000000012 /* Installer */,
+				500000000000000000000013 /* Resources */,
+				500000000000000000000014 /* Frameworks */,
+				500000000000000000000015 /* Products */,
+				400000000000000000000013 /* Info.plist */,
+			);
+			sourceTree = "<group>";
+		};
+		500000000000000000000011 /* App Sources */ = {
+			isa = PBXGroup;
+			children = (
+				400000000000000000000001 /* main.m */,
+				400000000000000000000002 /* IPAArchiveAppDelegate.m */,
+				400000000000000000000010 /* IPAArchiveAppDelegate.h */,
+				400000000000000000000003 /* IPAArchiveViewController.m */,
+				400000000000000000000011 /* IPAArchiveViewController.h */,
+				400000000000000000000004 /* IPAInstallOperation.m */,
+				400000000000000000000012 /* IPAInstallOperation.h */,
+			);
+			sourceTree = "<group>";
+		};
+		500000000000000000000012 /* Installer */ = {
+			isa = PBXGroup;
+			children = (
+				400000000000000000000014 /* installer/main.c */,
+			);
+			path = installer;
+			sourceTree = "<group>";
+		};
+		500000000000000000000013 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				500000000000000000000001 /* Localizable.strings */,
+				500000000000000000000002 /* InfoPlist.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		500000000000000000000014 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				400000000000000000000006 /* UIKit.framework */,
+				400000000000000000000007 /* Foundation.framework */,
+			);
+			sourceTree = "<group>";
+		};
+		500000000000000000000015 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				400000000000000000000008 /* IPAArchive.app */,
+				400000000000000000000009 /* ipa-archive-installer */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		200000000000000000000001 /* IPAArchive */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 700000000000000000000002 /* Build configuration list for PBXNativeTarget "IPAArchive" */;
+			buildPhases = (
+				600000000000000000000002 /* Sources */,
+				600000000000000000000001 /* Frameworks */,
+				600000000000000000000003 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = IPAArchive;
+			productName = IPAArchive;
+			productReference = 400000000000000000000008 /* IPAArchive.app */;
+			productType = "com.apple.product-type.application";
+		};
+		200000000000000000000002 /* ipa-archive-installer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 700000000000000000000003 /* Build configuration list for PBXNativeTarget "ipa-archive-installer" */;
+			buildPhases = (
+				600000000000000000000004 /* Installer Sources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "ipa-archive-installer";
+			productName = "ipa-archive-installer";
+			productReference = 400000000000000000000009 /* ipa-archive-installer */;
+			productType = "com.apple.product-type.tool";
+		};
+		200000000000000000000003 /* IPAArchivePackage */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 700000000000000000000004 /* Build configuration list for PBXAggregateTarget "IPAArchivePackage" */;
+			buildPhases = (
+				600000000000000000000005 /* Build Debian package */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = IPAArchivePackage;
+			productName = IPAArchivePackage;
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		100000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					200000000000000000000001 = {CreatedOnToolsVersion = 16.2; };
+					200000000000000000000002 = {CreatedOnToolsVersion = 16.2; };
+				};
+			};
+			buildConfigurationList = 700000000000000000000001 /* Build configuration list for PBXProject */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ru,
+				Base,
+			);
+			mainGroup = 500000000000000000000010;
+			productRefGroup = 500000000000000000000015;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				200000000000000000000001 /* IPAArchive */,
+				200000000000000000000002 /* ipa-archive-installer */,
+				200000000000000000000003 /* IPAArchivePackage */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		600000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				300000000000000000000008 /* Localizable.strings in Resources */,
+				300000000000000000000009 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		600000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				300000000000000000000001 /* main.m in Sources */,
+				300000000000000000000002 /* IPAArchiveAppDelegate.m in Sources */,
+				300000000000000000000003 /* IPAArchiveViewController.m in Sources */,
+				300000000000000000000004 /* IPAInstallOperation.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		600000000000000000000004 /* Installer Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				300000000000000000000005 /* main.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		600000000000000000000005 /* Build Debian package */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Build iOS 7 Debian package";
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/build-products.sh\"\n";
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		700000000000000000000010 /* Debug project */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		700000000000000000000011 /* Release project */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		700000000000000000000012 /* Debug IPAArchive */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				OTHER_CFLAGS = "-fblocks";
+				PRODUCT_BUNDLE_IDENTIFIER = ru.nikita.ipa-archive;
+				PRODUCT_NAME = IPAArchive;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		700000000000000000000013 /* Release IPAArchive */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				OTHER_CFLAGS = "-fblocks";
+				PRODUCT_BUNDLE_IDENTIFIER = ru.nikita.ipa-archive;
+				PRODUCT_NAME = IPAArchive;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		700000000000000000000014 /* Debug installer */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				INSTALL_PATH = /usr/libexec;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.nikita.ipa-archive.installer;
+				PRODUCT_NAME = "ipa-archive-installer";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphoneos;
+			};
+			name = Debug;
+		};
+		700000000000000000000015 /* Release installer */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				INSTALL_PATH = /usr/libexec;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.nikita.ipa-archive.installer;
+				PRODUCT_NAME = "ipa-archive-installer";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphoneos;
+			};
+			name = Release;
+		};
+		700000000000000000000016 /* Debug package */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		700000000000000000000017 /* Release package */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				SDKROOT = iphoneos;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		700000000000000000000001 /* Build configuration list for PBXProject */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				700000000000000000000010 /* Debug project */,
+				700000000000000000000011 /* Release project */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		700000000000000000000002 /* Build configuration list for PBXNativeTarget "IPAArchive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				700000000000000000000012 /* Debug IPAArchive */,
+				700000000000000000000013 /* Release IPAArchive */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		700000000000000000000003 /* Build configuration list for PBXNativeTarget "ipa-archive-installer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				700000000000000000000014 /* Debug installer */,
+				700000000000000000000015 /* Release installer */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		700000000000000000000004 /* Build configuration list for PBXAggregateTarget "IPAArchivePackage" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				700000000000000000000016 /* Debug package */,
+				700000000000000000000017 /* Release package */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin PBXVariantGroup section */
+		500000000000000000000001 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				500000000000000000000003 /* en */,
+				500000000000000000000004 /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		500000000000000000000002 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				500000000000000000000005 /* en */,
+				500000000000000000000006 /* ru */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		500000000000000000000003 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		500000000000000000000004 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		500000000000000000000005 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		500000000000000000000006 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+/* End PBXVariantGroup section */
+
+	};
+	rootObject = 100000000000000000000001 /* Project object */;
+}

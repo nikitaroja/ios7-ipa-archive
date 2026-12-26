@@ -9,7 +9,30 @@
   <key>CFBundleExecutable</key>
   <string>IPAArchive</string>
   <key>CFBundleIdentifier</key>
-  <string>org.nikita.ipa-archive</string>
+  <string>ru.nikita.ipa-archive</string>
+  <key>CFBundleIconFiles</key>
+  <array>
+    <string>Icon.png</string>
+    <string>Icon@2x.png</string>
+    <string>Icon-72.png</string>
+    <string>Icon-72@2x.png</string>
+    <string>Icon-60@2x.png</string>
+    <string>Icon-76.png</string>
+    <string>Icon-76@2x.png</string>
+    <string>Icon-83.5@2x.png</string>
+  </array>
+  <key>CFBundleIcons</key>
+  <dict>
+    <key>CFBundlePrimaryIcon</key>
+    <dict>
+      <key>CFBundleIconFiles</key>
+      <array>
+        <string>Icon.png</string>
+        <string>Icon@2x.png</string>
+        <string>Icon-60@2x.png</string>
+      </array>
+    </dict>
+  </dict>
   <key>CFBundleLocalizations</key>
   <array>
     <string>en</string>
@@ -22,12 +45,31 @@
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleVersion</key>
-  <string>0.1.0</string>
+  <string>0.0.3</string>
   <key>LSRequiresIPhoneOS</key>
   <true/>
   <key>MinimumOSVersion</key>
-  <string>5.0</string>
+  <string>7.0</string>
   <key>UIApplicationExitsOnSuspend</key>
   <false/>
+  <key>UIDeviceFamily</key>
+  <array>
+    <integer>1</integer>
+    <integer>2</integer>
+  </array>
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+  <key>UISupportedInterfaceOrientations~ipad</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
 </dict>
 </plist>

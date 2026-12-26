@@ -1,4 +1,5 @@
 #import "IPAInstallOperation.h"
+#import "IPALocalization.h"
 #import <sys/socket.h>
 #import <netinet/in.h>
 #import <arpa/inet.h>
@@ -8,7 +9,7 @@
 #import <unistd.h>
 
 static NSString *IPAInstallFailure(NSInteger code) {
-    return [NSString stringWithFormat:NSLocalizedString(@"INSTALL_FAILED_CODE", nil), (long)code];
+    return [NSString stringWithFormat:IPALocalizedString(@"INSTALL_FAILED_CODE"), (long)code];
 }
 
 @interface IPAInstallOperation ()
@@ -47,13 +48,13 @@ static NSString *IPAInstallFailure(NSInteger code) {
     if ([response isKindOfClass:[NSHTTPURLResponse class]] &&
         [(NSHTTPURLResponse *)response statusCode] != 200) {
         [connection cancel];
-        [self finish:NO message:NSLocalizedString(@"DOWNLOAD_FAILED", nil)];
+        [self finish:NO message:IPALocalizedString(@"DOWNLOAD_FAILED")];
         return;
     }
     long long length = [response expectedContentLength];
     if (length > 1073741824LL) {
         [connection cancel];
-        [self finish:NO message:NSLocalizedString(@"IPA_TOO_LARGE", nil)];
+        [self finish:NO message:IPALocalizedString(@"IPA_TOO_LARGE")];
         return;
     }
     [[NSFileManager defaultManager] removeItemAtPath:_filePath error:nil];
@@ -61,7 +62,7 @@ static NSString *IPAInstallFailure(NSInteger code) {
     [_output open];
     if (_output.streamStatus == NSStreamStatusError) {
         [connection cancel];
-        [self finish:NO message:NSLocalizedString(@"DOWNLOAD_FAILED", nil)];
+        [self finish:NO message:IPALocalizedString(@"DOWNLOAD_FAILED")];
     }
 }
 
@@ -72,7 +73,7 @@ static NSString *IPAInstallFailure(NSInteger code) {
         NSInteger written = [_output write:bytes maxLength:remaining];
         if (written <= 0) {
             [connection cancel];
-            [self finish:NO message:NSLocalizedString(@"DOWNLOAD_FAILED", nil)];
+            [self finish:NO message:IPALocalizedString(@"DOWNLOAD_FAILED")];
             return;
         }
         bytes += written;
@@ -123,7 +124,7 @@ static NSString *IPAInstallFailure(NSInteger code) {
     if ([tokenData length] != 32) {
         close(socketFD);
         [self performSelectorOnMainThread:@selector(finishInstallFailure:)
-                               withObject:NSLocalizedString(@"INSTALLER_UNAVAILABLE", nil)
+                               withObject:IPALocalizedString(@"INSTALLER_UNAVAILABLE")
                             waitUntilDone:NO];
         [pool drain];
         return;
@@ -197,7 +198,7 @@ static NSString *IPAInstallFailure(NSInteger code) {
         BOOL success = [result hasPrefix:@"OK"];
         [self performSelectorOnMainThread:@selector(finishInstallResult:) withObject:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithBool:success], @"success", result, @"message", nil] waitUntilDone:NO];
     } else {
-        [self performSelectorOnMainThread:@selector(finishInstallFailure:) withObject:NSLocalizedString(@"INSTALLER_UNAVAILABLE", nil) waitUntilDone:NO];
+        [self performSelectorOnMainThread:@selector(finishInstallFailure:) withObject:IPALocalizedString(@"INSTALLER_UNAVAILABLE") waitUntilDone:NO];
     }
     [pool drain];
 }
@@ -209,7 +210,7 @@ static NSString *IPAInstallFailure(NSInteger code) {
 - (void)finishInstallResult:(NSDictionary *)result {
     NSString *message = [result objectForKey:@"message"];
     [self finish:[[result objectForKey:@"success"] boolValue]
-         message:[message hasPrefix:@"OK"] ? NSLocalizedString(@"INSTALL_SUCCEEDED", nil) : IPAInstallFailure(1)];
+         message:[message hasPrefix:@"OK"] ? IPALocalizedString(@"INSTALL_SUCCEEDED") : IPAInstallFailure(1)];
 }
 
 - (void)finish:(BOOL)success message:(NSString *)message {
