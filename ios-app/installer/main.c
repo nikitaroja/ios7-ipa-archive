@@ -84,9 +84,14 @@ static int install_request(int client) {
     pid_t child;
     int status;
     int exec_pipe[2];
+    int output_pipe[2];
     int exec_error = 0;
     ssize_t exec_error_bytes;
+    ssize_t output_bytes;
     size_t exec_error_offset = 0;
+    size_t output_length = 0;
+    int output_truncated = 0;
+    char output[3072];
     int installer_exit_code;
 
     while (used < sizeof(header) - 1) {
@@ -141,10 +146,27 @@ static int install_request(int client) {
         write_all(client, "ERR installer\n", 14);
         return -1;
     }
+    if (pipe(output_pipe) != 0) {
+        close(exec_pipe[0]);
+        close(exec_pipe[1]);
+        unlink(path);
+        write_all(client, "ERR installer\n", 14);
+        return -1;
+    }
 
     child = fork();
     if (child == 0) {
         close(exec_pipe[0]);
+        close(output_pipe[0]);
+        if (dup2(output_pipe[1], STDOUT_FILENO) < 0 ||
+            dup2(output_pipe[1], STDERR_FILENO) < 0) {
+            exec_error = errno;
+            write_all(exec_pipe[1], (const char *)&exec_error, sizeof(exec_error));
+            close(exec_pipe[1]);
+            close(output_pipe[1]);
+            _exit(127);
+        }
+        close(output_pipe[1]);
         execl("/usr/bin/appinst", "appinst", path, (char *)NULL);
         exec_error = errno;
         write_all(exec_pipe[1], (const char *)&exec_error, sizeof(exec_error));
@@ -154,11 +176,14 @@ static int install_request(int client) {
     if (child < 0) {
         close(exec_pipe[0]);
         close(exec_pipe[1]);
+        close(output_pipe[0]);
+        close(output_pipe[1]);
         unlink(path);
         write_all(client, "ERR installer\n", 14);
         return -1;
     }
     close(exec_pipe[1]);
+    close(output_pipe[1]);
     do {
         exec_error_bytes = read(exec_pipe[0],
                                 (char *)&exec_error + exec_error_offset,
@@ -169,6 +194,40 @@ static int install_request(int client) {
     } while ((exec_error_bytes > 0 || (exec_error_bytes < 0 && errno == EINTR)) &&
              exec_error_offset < sizeof(exec_error));
     close(exec_pipe[0]);
+    while ((output_bytes = read(output_pipe[0], buffer, sizeof(buffer))) > 0 ||
+           (output_bytes < 0 && errno == EINTR)) {
+        if (output_bytes < 0) {
+            continue;
+        }
+        size_t available = sizeof(output) - 1 - output_length;
+        size_t copy_length = (size_t)output_bytes < available
+            ? (size_t)output_bytes
+            : available;
+        if (copy_length > 0) {
+            memcpy(output + output_length, buffer, copy_length);
+            output_length += copy_length;
+        }
+        if (copy_length < (size_t)output_bytes) {
+            output_truncated = 1;
+        }
+    }
+    close(output_pipe[0]);
+    while (output_length > 0 &&
+           (output[output_length - 1] == '\n' || output[output_length - 1] == '\r')) {
+        output_length--;
+    }
+    if (output_truncated) {
+        static const char truncated[] = "\n[appinst output truncated]";
+        size_t marker_length = sizeof(truncated) - 1;
+        if (marker_length < sizeof(output) - 1) {
+            if (output_length > sizeof(output) - 1 - marker_length) {
+                output_length = sizeof(output) - 1 - marker_length;
+            }
+            memcpy(output + output_length, truncated, marker_length);
+            output_length += marker_length;
+        }
+    }
+    output[output_length] = '\0';
     received = waitpid(child, &status, 0);
     while (received < 0 && errno == EINTR) {
         received = waitpid(child, &status, 0);
@@ -180,6 +239,10 @@ static int install_request(int client) {
                                        "ERR appinst-exec %d\n", exec_error);
         if (response_length > 0) {
             write_all(client, response, (size_t)response_length);
+        }
+        if (output_length > 0) {
+            write_all(client, output, output_length);
+            write_all(client, "\n", 1);
         }
         return -1;
     }
@@ -194,12 +257,20 @@ static int install_request(int client) {
         if (response_length > 0) {
             write_all(client, response, (size_t)response_length);
         }
+        if (output_length > 0) {
+            write_all(client, output, output_length);
+            write_all(client, "\n", 1);
+        }
     } else if (received >= 0 && WIFSIGNALED(status)) {
         char response[64];
         int response_length = snprintf(response, sizeof(response),
                                        "ERR appinst-signal %d\n", WTERMSIG(status));
         if (response_length > 0) {
             write_all(client, response, (size_t)response_length);
+        }
+        if (output_length > 0) {
+            write_all(client, output, output_length);
+            write_all(client, "\n", 1);
         }
     } else {
         write_all(client, "ERR appinst-status\n", 19);

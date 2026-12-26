@@ -22,7 +22,8 @@
 "INSTALL_FAILED" = "Не удалось установить";
 "INSTALL_FAILED_CODE" = "Ошибка службы установщика (%ld).";
 "APPINST_EXEC_ERROR" = "Не удалось запустить /usr/bin/appinst (системная ошибка %ld). Проверьте наличие файла и права на запуск; это не указывает на проблему AppSync.";
-"APPINST_EXIT_CODE" = "appinst завершился с кодом %ld. Проверьте совместимость IPA и журналы устройства; причина может быть не в AppSync.";
+"APPINST_EXIT_CODE" = "appinst завершился с кодом %ld.\nВывод:\n%@";
+"APPINST_NO_OUTPUT" = "appinst не предоставил диагностический вывод.";
 "APPINST_SIGNAL" = "appinst неожиданно остановился (сигнал %ld).";
 "APPINST_UNKNOWN_FAILURE" = "Не удалось определить причину сбоя appinst. Проверьте журналы appinst и устройства.";
 "INSTALLER_UNAVAILABLE" = "Служба установщика не запущена. Попробуйте перезагрузить устройство.";

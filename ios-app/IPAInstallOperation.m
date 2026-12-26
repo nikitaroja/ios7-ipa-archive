@@ -189,8 +189,20 @@ static NSString *IPAInstallFailure(NSInteger code) {
         return;
     }
 
-    char response[128];
-    ssize_t responseLength = read(socketFD, response, sizeof(response) - 1);
+    char response[4096];
+    size_t responseLength = 0;
+    ssize_t responseChunk;
+    while (responseLength < sizeof(response) - 1) {
+        responseChunk = read(socketFD, response + responseLength,
+                             sizeof(response) - 1 - responseLength);
+        if (responseChunk < 0 && errno == EINTR) {
+            continue;
+        }
+        if (responseChunk <= 0) {
+            break;
+        }
+        responseLength += (size_t)responseChunk;
+    }
     close(socketFD);
     if (responseLength > 0) {
         response[responseLength] = '\0';
@@ -210,19 +222,28 @@ static NSString *IPAInstallFailure(NSInteger code) {
 - (void)finishInstallResult:(NSDictionary *)result {
     NSString *message = [result objectForKey:@"message"];
     if ([message hasPrefix:@"ERR appinst-exec "]) {
-        NSInteger errorCode = [[[message componentsSeparatedByString:@" "] objectAtIndex:2] integerValue];
+        NSString *header = [[message componentsSeparatedByString:@"\n"] objectAtIndex:0];
+        NSInteger errorCode = [[[header componentsSeparatedByString:@" "] objectAtIndex:2] integerValue];
         NSString *failure = [NSString stringWithFormat:IPALocalizedString(@"APPINST_EXEC_ERROR"), (long)errorCode];
         [self finish:NO message:failure];
         return;
     }
     if ([message hasPrefix:@"ERR appinst-exit "]) {
-        NSInteger exitCode = [[[message componentsSeparatedByString:@" "] objectAtIndex:2] integerValue];
-        NSString *failure = [NSString stringWithFormat:IPALocalizedString(@"APPINST_EXIT_CODE"), (long)exitCode];
+        NSArray *lines = [message componentsSeparatedByString:@"\n"];
+        NSString *header = [lines objectAtIndex:0];
+        NSArray *headerParts = [header componentsSeparatedByString:@" "];
+        NSInteger exitCode = [[headerParts objectAtIndex:2] integerValue];
+        NSString *details = lines.count > 1
+            ? [[lines subarrayWithRange:NSMakeRange(1, lines.count - 1)] componentsJoinedByString:@"\n"]
+            : IPALocalizedString(@"APPINST_NO_OUTPUT");
+        NSString *failure = [NSString stringWithFormat:IPALocalizedString(@"APPINST_EXIT_CODE"),
+            (long)exitCode, details];
         [self finish:NO message:failure];
         return;
     }
     if ([message hasPrefix:@"ERR appinst-signal "]) {
-        NSInteger signalCode = [[[message componentsSeparatedByString:@" "] objectAtIndex:2] integerValue];
+        NSString *header = [[message componentsSeparatedByString:@"\n"] objectAtIndex:0];
+        NSInteger signalCode = [[[header componentsSeparatedByString:@" "] objectAtIndex:2] integerValue];
         NSString *failure = [NSString stringWithFormat:IPALocalizedString(@"APPINST_SIGNAL"), (long)signalCode];
         [self finish:NO message:failure];
         return;
