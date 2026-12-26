@@ -20,7 +20,11 @@
 "INSTALLING_ITEM" = "Загрузка и установка %@…";
 "QUEUE_COMPLETE" = "Очередь установлена.";
 "INSTALL_FAILED" = "Не удалось установить";
-"INSTALL_FAILED_CODE" = "Ошибка установщика (%ld). Проверьте, установлены ли AppSync и appinst.";
+"INSTALL_FAILED_CODE" = "Ошибка службы установщика (%ld).";
+"APPINST_EXEC_ERROR" = "Не удалось запустить /usr/bin/appinst (системная ошибка %ld). Проверьте наличие файла и права на запуск; это не указывает на проблему AppSync.";
+"APPINST_EXIT_CODE" = "appinst завершился с кодом %ld. Проверьте совместимость IPA и журналы устройства; причина может быть не в AppSync.";
+"APPINST_SIGNAL" = "appinst неожиданно остановился (сигнал %ld).";
+"APPINST_UNKNOWN_FAILURE" = "Не удалось определить причину сбоя appinst. Проверьте журналы appinst и устройства.";
 "INSTALLER_UNAVAILABLE" = "Служба установщика не запущена. Попробуйте перезагрузить устройство.";
 "INSTALL_SUCCEEDED" = "Установлено";
 "IPA_TOO_LARGE" = "Размер IPA превышает ограничение 1 ГБ.";

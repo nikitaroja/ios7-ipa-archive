@@ -83,6 +83,11 @@ static int install_request(int client) {
     char buffer[32768];
     pid_t child;
     int status;
+    int exec_pipe[2];
+    int exec_error = 0;
+    ssize_t exec_error_bytes;
+    size_t exec_error_offset = 0;
+    int installer_exit_code;
 
     while (used < sizeof(header) - 1) {
         received = read(client, &byte, 1);
@@ -124,25 +129,81 @@ static int install_request(int client) {
         return -1;
     }
 
-    child = fork();
-    if (child == 0) {
-        execl("/usr/bin/appinst", "appinst", path, (char *)NULL);
-        _exit(127);
-    }
-    if (child < 0) {
+    if (pipe(exec_pipe) != 0) {
         unlink(path);
         write_all(client, "ERR installer\n", 14);
         return -1;
     }
+    if (fcntl(exec_pipe[1], F_SETFD, FD_CLOEXEC) != 0) {
+        close(exec_pipe[0]);
+        close(exec_pipe[1]);
+        unlink(path);
+        write_all(client, "ERR installer\n", 14);
+        return -1;
+    }
+
+    child = fork();
+    if (child == 0) {
+        close(exec_pipe[0]);
+        execl("/usr/bin/appinst", "appinst", path, (char *)NULL);
+        exec_error = errno;
+        write_all(exec_pipe[1], (const char *)&exec_error, sizeof(exec_error));
+        close(exec_pipe[1]);
+        _exit(127);
+    }
+    if (child < 0) {
+        close(exec_pipe[0]);
+        close(exec_pipe[1]);
+        unlink(path);
+        write_all(client, "ERR installer\n", 14);
+        return -1;
+    }
+    close(exec_pipe[1]);
+    do {
+        exec_error_bytes = read(exec_pipe[0],
+                                (char *)&exec_error + exec_error_offset,
+                                sizeof(exec_error) - exec_error_offset);
+        if (exec_error_bytes > 0) {
+            exec_error_offset += (size_t)exec_error_bytes;
+        }
+    } while ((exec_error_bytes > 0 || (exec_error_bytes < 0 && errno == EINTR)) &&
+             exec_error_offset < sizeof(exec_error));
+    close(exec_pipe[0]);
     received = waitpid(child, &status, 0);
     while (received < 0 && errno == EINTR) {
         received = waitpid(child, &status, 0);
     }
     unlink(path);
+    if (exec_error_offset == sizeof(exec_error)) {
+        char response[64];
+        int response_length = snprintf(response, sizeof(response),
+                                       "ERR appinst-exec %d\n", exec_error);
+        if (response_length > 0) {
+            write_all(client, response, (size_t)response_length);
+        }
+        return -1;
+    }
     if (received >= 0 && WIFEXITED(status) && WEXITSTATUS(status) == 0) {
         return write_all(client, "OK installed\n", 13);
     }
-    write_all(client, "ERR install\n", 12);
+    if (received >= 0 && WIFEXITED(status)) {
+        installer_exit_code = WEXITSTATUS(status);
+        char response[64];
+        int response_length = snprintf(response, sizeof(response),
+                                       "ERR appinst-exit %d\n", installer_exit_code);
+        if (response_length > 0) {
+            write_all(client, response, (size_t)response_length);
+        }
+    } else if (received >= 0 && WIFSIGNALED(status)) {
+        char response[64];
+        int response_length = snprintf(response, sizeof(response),
+                                       "ERR appinst-signal %d\n", WTERMSIG(status));
+        if (response_length > 0) {
+            write_all(client, response, (size_t)response_length);
+        }
+    } else {
+        write_all(client, "ERR appinst-status\n", 19);
+    }
     return -1;
 }
 

@@ -26,7 +26,7 @@ cd ios-app
 ./build-deb.sh
 ```
 
-The Xcode `IPAArchivePackage` scheme compiles the app and installer for armv7 with the iOS 7.0 deployment target using Xcode's iOS SDK and creates `packages/ru.nikita.ipa-archive_0.0.3_iphoneos-arm.deb`. Run `./build-deb.sh` or build that scheme in Xcode. Install the `.deb` from [Nikita's APT repository](https://nikitaroja.github.io/nikitas-repo/) using a compatible jailbreak package manager. The app reads the same published Release metadata format as the website, one line per asset:
+The Xcode `IPAArchivePackage` scheme compiles the app and installer for armv7 with the iOS 7.0 deployment target using Xcode's iOS SDK and creates `packages/ru.nikita.ipa-archive_0.0.4_iphoneos-arm.deb`. Run `./build-deb.sh` or build that scheme in Xcode. Install the `.deb` from [Nikita's APT repository](https://nikitaroja.github.io/nikitas-repo/) using a compatible jailbreak package manager. The app reads the same published Release metadata format as the website, one line per asset:
 
 ```text
 #example.ipa minios-7.1 ver-1.0 name-Example
