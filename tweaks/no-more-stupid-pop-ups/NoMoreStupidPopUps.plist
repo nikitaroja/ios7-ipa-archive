@@ -8,6 +8,8 @@
     <string>NoMoreStupidPopUps</string>
     <key>cell</key>
     <string>PSLinkCell</string>
+    <key>detail</key>
+    <string>NoMoreStupidPopUpsController</string>
     <key>isController</key>
     <true/>
     <key>label</key>

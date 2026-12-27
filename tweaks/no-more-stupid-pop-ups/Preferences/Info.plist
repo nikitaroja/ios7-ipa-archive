@@ -12,7 +12,11 @@
   <string>BNDL</string>
   <key>NSPrincipalClass</key>
   <string>NoMoreStupidPopUpsController</string>
+  <key>title</key>
+  <string>No More Stupid Pop-ups</string>
+  <key>defaults</key>
+  <string>ru.nikita.no-more-stupid-pop-ups</string>
   <key>CFBundleVersion</key>
-  <string>0.1.6</string>
+  <string>0.1.7</string>
 </dict>
 </plist>

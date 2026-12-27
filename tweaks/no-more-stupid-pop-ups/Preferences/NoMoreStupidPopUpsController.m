@@ -1,10 +1,14 @@
 #import <UIKit/UIKit.h>
 #import <CoreFoundation/CoreFoundation.h>
 
-@interface PSListController : UIViewController
+@interface PSViewController : UIViewController
+@end
+
+@interface PSListController : PSViewController
 - (NSArray *)specifiers;
 - (void)setSpecifiers:(NSArray *)specifiers;
 - (void)reloadSpecifiers;
+- (void)setTitle:(NSString *)title;
 @end
 
 @interface PSSpecifier : NSObject
@@ -84,6 +88,10 @@ static void NMAddApplicationsFromDirectory(NSMutableArray *entries,
 
 @implementation NoMoreStupidPopUpsController
 
+- (NSString *)navigationTitle {
+    return @"No More Stupid Pop-ups";
+}
+
 - (NSArray *)specifiers {
     NSArray *cachedSpecifiers = [super specifiers];
     if (cachedSpecifiers != nil) {
@@ -91,6 +99,7 @@ static void NMAddApplicationsFromDirectory(NSMutableArray *entries,
     }
 
     NSMutableArray *specifiers = [NSMutableArray array];
+    [self setTitle:@"No More Stupid Pop-ups"];
     PSSpecifier *group = [PSSpecifier groupSpecifierWithName:@"Disabled alerts"];
     [group setProperty:@"Selected apps will no longer show UIAlertView pop-ups. Some apps may need these prompts to function correctly."
                 forKey:@"footerText"];
