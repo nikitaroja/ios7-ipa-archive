@@ -32,4 +32,8 @@ The page only hosts links and files. Whether an IPA runs or can be installed dep
 
 ## iOS installer app
 
-The experimental jailbreak app source and Theos package files are in [`ios-app/`](ios-app/README.md). It is separate from the Pages website and depends on the official AppSync Unified and `appinst` packages.
+The experimental jailbreak app source is in [`ios-app/`](ios-app/README.md). It is separate from the Pages website and uses AppSync Unified and IPA Installer Console.
+
+## Jailbreak tweak
+
+The source and build instructions for **No More Stupid Pop-ups** are in [`tweaks/no-more-stupid-pop-ups/`](tweaks/no-more-stupid-pop-ups/README.md). Version 0.1.0 is available from [Nikita's APT repository](https://nikitaroja.github.io/nikitas-repo/).

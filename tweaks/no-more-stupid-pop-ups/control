@@ -1,0 +1,8 @@
+Package: ru.nikita.no-more-stupid-pop-ups
+Name: No More Stupid Pop-ups
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: Disable UIAlertView pop-ups in selected apps.
+Maintainer: Nikita Roja
+Section: Tweaks
+Depends: firmware (>= 7.0), mobilesubstrate, preferenceloader
