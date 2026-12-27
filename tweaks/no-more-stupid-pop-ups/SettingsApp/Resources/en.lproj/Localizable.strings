@@ -1,0 +1,5 @@
+"APP_TITLE" = "No More Stupid Pop-ups";
+"SEARCH_APPS" = "Search apps";
+"SELECT_APPS" = "Suppress alerts in selected apps";
+"APP_FOOTER" = "Selected apps will no longer show classic UIAlertView pop-ups. Some apps may stop working correctly when their alerts are hidden.";
+"NO_APPS" = "No installed apps found";

@@ -52,7 +52,12 @@ def build_package(layout, control, architecture, output):
             raise ValueError("Control file has an unresolved architecture placeholder")
         control_copy.write_text(control_text, encoding="utf-8")
         control_copy.chmod(0o644)
-        control_tar = tar_gzip([(control_copy, "./control")])
+        control_members = [(control_copy, "./control")]
+        for script_name in ("postinst", "prerm", "postrm"):
+            script_path = control.parent / script_name
+            if script_path.is_file():
+                control_members.append((script_path, "./" + script_name))
+        control_tar = tar_gzip(control_members)
         data_members = [
             (path, "./" + path.relative_to(layout).as_posix())
             for path in sorted(layout.rglob("*"))

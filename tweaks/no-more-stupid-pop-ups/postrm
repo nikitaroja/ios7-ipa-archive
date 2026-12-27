@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ "$1" = "remove" ] && [ -x /usr/bin/uicache ]; then
+    /usr/bin/uicache -a
+fi
+exit 0
