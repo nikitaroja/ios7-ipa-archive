@@ -1,20 +1,27 @@
 #import <UIKit/UIKit.h>
 #import <CoreFoundation/CoreFoundation.h>
 
-@interface PSListController : UITableViewController
+@interface PSListController : UIViewController
+- (NSArray *)specifiers;
+- (void)setSpecifiers:(NSArray *)specifiers;
 - (void)reloadSpecifiers;
 @end
 
 @interface PSSpecifier : NSObject
++ (instancetype)groupSpecifierWithName:(NSString *)name;
 + (instancetype)preferenceSpecifierNamed:(NSString *)name
                                   target:(id)target
                                      set:(SEL)setter
                                      get:(SEL)getter
                                   detail:(Class)detail
-                                    cell:(Class)cell
+                                       cell:(int)cell
                                     edit:(Class)edit;
 - (void)setProperty:(id)value forKey:(NSString *)key;
 - (id)propertyForKey:(NSString *)key;
+@end
+
+@interface PSTableCell : NSObject
++ (int)cellTypeFromString:(NSString *)cellType;
 @end
 
 static NSString * const NMPreferencesDomain = @"ru.nikita.no-more-stupid-pop-ups";
@@ -69,9 +76,7 @@ static void NMAddApplicationsFromDirectory(NSMutableArray *entries,
     }
 }
 
-@interface NoMoreStupidPopUpsController : PSListController {
-    NSArray *_specifiers;
-}
+@interface NoMoreStupidPopUpsController : PSListController
 - (NSArray *)selectedBundleIdentifiers;
 - (id)appEnabledForSpecifier:(PSSpecifier *)specifier;
 - (void)setAppEnabled:(NSNumber *)enabled specifier:(PSSpecifier *)specifier;
@@ -80,18 +85,13 @@ static void NMAddApplicationsFromDirectory(NSMutableArray *entries,
 @implementation NoMoreStupidPopUpsController
 
 - (NSArray *)specifiers {
-    if (_specifiers != nil) {
-        return _specifiers;
+    NSArray *cachedSpecifiers = [super specifiers];
+    if (cachedSpecifiers != nil) {
+        return cachedSpecifiers;
     }
 
     NSMutableArray *specifiers = [NSMutableArray array];
-    PSSpecifier *group = [PSSpecifier preferenceSpecifierNamed:@"Disabled alerts"
-                                                        target:nil
-                                                           set:NULL
-                                                           get:NULL
-                                                        detail:Nil
-                                                          cell:NSClassFromString(@"PSGroupCell")
-                                                          edit:Nil];
+    PSSpecifier *group = [PSSpecifier groupSpecifierWithName:@"Disabled alerts"];
     [group setProperty:@"Selected apps will no longer show UIAlertView pop-ups. Some apps may need these prompts to function correctly."
                 forKey:@"footerText"];
     [specifiers addObject:group];
@@ -141,7 +141,7 @@ static void NMAddApplicationsFromDirectory(NSMutableArray *entries,
                                                                set:NULL
                                                                get:NULL
                                                             detail:Nil
-                                                              cell:NSClassFromString(@"PSTitleValueCell")
+                                                                 cell:[PSTableCell cellTypeFromString:@"PSTitleValueCell"]
                                                               edit:Nil];
         [empty setProperty:@"Could not find installed apps. Reopen Settings after installing an app."
                     forKey:@"value"];
@@ -154,14 +154,14 @@ static void NMAddApplicationsFromDirectory(NSMutableArray *entries,
                                                                   set:@selector(setAppEnabled:specifier:)
                                                                   get:@selector(appEnabledForSpecifier:)
                                                                detail:Nil
-                                                                 cell:NSClassFromString(@"PSSwitchCell")
+                                                                 cell:[PSTableCell cellTypeFromString:@"PSSwitchCell"]
                                                                  edit:Nil];
         [specifier setProperty:entry[@"bundleIdentifier"] forKey:@"bundleIdentifier"];
         [specifiers addObject:specifier];
     }
 
-    _specifiers = [specifiers copy];
-    return _specifiers;
+    [self setSpecifiers:specifiers];
+    return specifiers;
 }
 
 - (NSArray *)selectedBundleIdentifiers {
@@ -203,11 +203,6 @@ static void NMAddApplicationsFromDirectory(NSMutableArray *entries,
         (__bridge CFStringRef)NMPreferencesDomain
     );
     CFPreferencesAppSynchronize((__bridge CFStringRef)NMPreferencesDomain);
-}
-
-- (void)dealloc {
-    [_specifiers release];
-    [super dealloc];
 }
 
 @end
