@@ -40,11 +40,17 @@ def ar_member(name, payload):
     return header + payload + (b"\n" if len(payload) % 2 else b"")
 
 
-def build_package(layout, control, output):
+def build_package(layout, control, architecture, output):
+    if architecture not in ("iphoneos-arm", "iphoneos-arm64"):
+        raise ValueError("Unsupported package architecture: " + architecture)
     with tempfile.TemporaryDirectory(prefix="no-more-popups-deb-") as temporary:
         root = Path(temporary)
         control_copy = root / "control"
-        control_copy.write_bytes(control.read_bytes())
+        control_text = control.read_text(encoding="utf-8")
+        control_text = control_text.replace("Architecture: @ARCH@", "Architecture: " + architecture, 1)
+        if "@ARCH@" in control_text:
+            raise ValueError("Control file has an unresolved architecture placeholder")
+        control_copy.write_text(control_text, encoding="utf-8")
         control_copy.chmod(0o644)
         control_tar = tar_gzip([(control_copy, "./control")])
         data_members = [
@@ -64,9 +70,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--layout", required=True, type=Path)
     parser.add_argument("--control", required=True, type=Path)
+    parser.add_argument("--architecture", required=True)
     parser.add_argument("--output", required=True, type=Path)
     arguments = parser.parse_args()
-    build_package(arguments.layout, arguments.control, arguments.output)
+    build_package(arguments.layout, arguments.control, arguments.architecture, arguments.output)
     print("Created", arguments.output)
 
 
