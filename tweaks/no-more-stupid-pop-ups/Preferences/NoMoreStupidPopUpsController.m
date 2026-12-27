@@ -19,6 +19,56 @@
 
 static NSString * const NMPreferencesDomain = @"ru.nikita.no-more-stupid-pop-ups";
 
+static void NMAddApplicationEntry(NSMutableArray *entries,
+                                  NSMutableSet *bundleIdentifiers,
+                                  NSString *name,
+                                  NSString *bundleIdentifier) {
+    if (name.length == 0 || bundleIdentifier.length == 0 ||
+        [bundleIdentifiers containsObject:bundleIdentifier]) {
+        return;
+    }
+    [bundleIdentifiers addObject:bundleIdentifier];
+    [entries addObject:@{@"name": name, @"bundleIdentifier": bundleIdentifier}];
+}
+
+static void NMAddApplicationsFromDirectory(NSMutableArray *entries,
+                                           NSMutableSet *bundleIdentifiers,
+                                           NSString *directoryPath,
+                                           BOOL containsAppContainers) {
+    NSFileManager *fileManager = [NSFileManager defaultManager];
+    NSArray *children = [fileManager contentsOfDirectoryAtPath:directoryPath error:nil];
+    for (NSString *child in children) {
+        NSString *childPath = [directoryPath stringByAppendingPathComponent:child];
+        NSArray *appPaths = [childPath.pathExtension isEqualToString:@"app"]
+            ? [NSArray arrayWithObject:childPath]
+            : nil;
+        if (appPaths == nil && containsAppContainers) {
+            NSMutableArray *containedApps = [NSMutableArray array];
+            NSArray *containerContents = [fileManager contentsOfDirectoryAtPath:childPath error:nil];
+            for (NSString *item in containerContents) {
+                NSString *itemPath = [childPath stringByAppendingPathComponent:item];
+                if ([itemPath.pathExtension isEqualToString:@"app"]) {
+                    [containedApps addObject:itemPath];
+                }
+            }
+            appPaths = containedApps;
+        }
+        for (NSString *appPath in appPaths) {
+            NSString *infoPath = [appPath stringByAppendingPathComponent:@"Info.plist"];
+            NSDictionary *info = [NSDictionary dictionaryWithContentsOfFile:infoPath];
+            NSString *bundleIdentifier = [info objectForKey:@"CFBundleIdentifier"];
+            NSString *name = [info objectForKey:@"CFBundleDisplayName"];
+            if (name.length == 0) {
+                name = [info objectForKey:@"CFBundleName"];
+            }
+            if (name.length == 0) {
+                name = bundleIdentifier;
+            }
+            NMAddApplicationEntry(entries, bundleIdentifiers, name, bundleIdentifier);
+        }
+    }
+}
+
 @interface NoMoreStupidPopUpsController : PSListController {
     NSArray *_specifiers;
 }
@@ -46,14 +96,23 @@ static NSString * const NMPreferencesDomain = @"ru.nikita.no-more-stupid-pop-ups
                 forKey:@"footerText"];
     [specifiers addObject:group];
 
+    NSMutableArray *appEntries = [NSMutableArray array];
+    NSMutableSet *bundleIdentifiers = [NSMutableSet set];
     Class workspaceClass = NSClassFromString(@"LSApplicationWorkspace");
     id workspace = [workspaceClass respondsToSelector:@selector(defaultWorkspace)]
         ? [workspaceClass performSelector:@selector(defaultWorkspace)]
         : nil;
-    NSArray *applications = [workspace respondsToSelector:@selector(allInstalledApplications)]
-        ? [workspace performSelector:@selector(allInstalledApplications)]
+    SEL applicationsSelector = @selector(allInstalledApplications);
+    if (![workspace respondsToSelector:applicationsSelector]) {
+        applicationsSelector = @selector(allApplications);
+    }
+    NSArray *applications = [workspace respondsToSelector:applicationsSelector]
+        ? [workspace performSelector:applicationsSelector]
         : nil;
-    NSMutableArray *appEntries = [NSMutableArray array];
+    if (applications.count == 0 && applicationsSelector != @selector(allApplications) &&
+        [workspace respondsToSelector:@selector(allApplications)]) {
+        applications = [workspace performSelector:@selector(allApplications)];
+    }
     for (id application in applications) {
         SEL identifierSelector = @selector(applicationIdentifier);
         if (![application respondsToSelector:identifierSelector]) {
@@ -65,14 +124,29 @@ static NSString * const NMPreferencesDomain = @"ru.nikita.no-more-stupid-pop-ups
         }
         NSString *bundleIdentifier = [application performSelector:identifierSelector];
         NSString *name = [application performSelector:@selector(localizedName)];
-        if (bundleIdentifier.length == 0 || name.length == 0) {
-            continue;
-        }
-        [appEntries addObject:@{@"name": name, @"bundleIdentifier": bundleIdentifier}];
+        NMAddApplicationEntry(appEntries, bundleIdentifiers, name, bundleIdentifier);
     }
+
+    NMAddApplicationsFromDirectory(appEntries, bundleIdentifiers, @"/Applications", NO);
+    NMAddApplicationsFromDirectory(appEntries, bundleIdentifiers, @"/var/mobile/Applications", YES);
+    NMAddApplicationsFromDirectory(appEntries, bundleIdentifiers, @"/User/Applications", YES);
+
     [appEntries sortUsingComparator:^NSComparisonResult(NSDictionary *left, NSDictionary *right) {
         return [left[@"name"] localizedCaseInsensitiveCompare:right[@"name"]];
     }];
+
+    if (appEntries.count == 0) {
+        PSSpecifier *empty = [PSSpecifier preferenceSpecifierNamed:@"No installed apps found"
+                                                            target:nil
+                                                               set:NULL
+                                                               get:NULL
+                                                            detail:Nil
+                                                              cell:NSClassFromString(@"PSTitleValueCell")
+                                                              edit:Nil];
+        [empty setProperty:@"Could not find installed apps. Reopen Settings after installing an app."
+                    forKey:@"value"];
+        [specifiers addObject:empty];
+    }
 
     for (NSDictionary *entry in appEntries) {
         PSSpecifier *specifier = [PSSpecifier preferenceSpecifierNamed:entry[@"name"]

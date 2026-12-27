@@ -36,4 +36,4 @@ The experimental jailbreak app source is in [`ios-app/`](ios-app/README.md). It 
 
 ## Jailbreak tweak
 
-The source and build instructions for **No More Stupid Pop-ups** are in [`tweaks/no-more-stupid-pop-ups/`](tweaks/no-more-stupid-pop-ups/README.md). Version 0.1.4 is available in armv7 and arm64 variants from [Nikita's APT repository](https://nikitaroja.github.io/nikitas-repo/).
+The source and build instructions for **No More Stupid Pop-ups** are in [`tweaks/no-more-stupid-pop-ups/`](tweaks/no-more-stupid-pop-ups/README.md). Version 0.1.5 is available in armv7 and arm64 variants from [Nikita's APT repository](https://nikitaroja.github.io/nikitas-repo/).
