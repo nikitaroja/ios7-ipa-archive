@@ -12,9 +12,9 @@ On macOS with Xcode installed:
 ./build.sh
 ```
 
-The script builds separate armv7 and arm64 packages for iOS 7. The arm64 package contains a universal armv7/arm64 preference bundle so it can load in either Settings process mode:
+The script builds separate armv7 and arm64 packages for iOS 7. Both packages contain universal armv7/arm64 tweak and preference binaries so they work regardless of which package architecture the device's package manager selects:
 
-- `packages/ru.nikita.no-more-stupid-pop-ups_0.1.2_iphoneos-arm.deb`
-- `packages/ru.nikita.no-more-stupid-pop-ups_0.1.2_iphoneos-arm64.deb`
+- `packages/ru.nikita.no-more-stupid-pop-ups_0.1.3_iphoneos-arm.deb`
+- `packages/ru.nikita.no-more-stupid-pop-ups_0.1.3_iphoneos-arm64.deb`
 
 Install the package matching your jailbroken device; MobileSubstrate and PreferenceLoader are declared dependencies.

@@ -40,31 +40,38 @@ for ARCH in armv7 arm64; do
     cp "$ROOT/NoMoreStupidPopUpsFilter.plist" "$LAYOUT/Library/MobileSubstrate/DynamicLibraries/NoMoreStupidPopUps.plist"
 done
 
-python3 "$ROOT/package_deb.py" \
-    --layout "$BUILD_DIR/armv7/layout" \
-    --control "$ROOT/control" \
-    --architecture iphoneos-arm \
-    --output "$ROOT/packages/ru.nikita.no-more-stupid-pop-ups_0.1.2_iphoneos-arm.deb"
-
 ARM64_LAYOUT="$BUILD_DIR/arm64/layout"
 ARMV7_LAYOUT="$BUILD_DIR/armv7/layout"
+UNIVERSAL_DIR="$BUILD_DIR/universal"
 ARM64_DYLIB="$ARM64_LAYOUT/Library/MobileSubstrate/DynamicLibraries/NoMoreStupidPopUps.dylib"
+ARMV7_DYLIB="$ARMV7_LAYOUT/Library/MobileSubstrate/DynamicLibraries/NoMoreStupidPopUps.dylib"
 ARM64_PREFERENCE="$ARM64_LAYOUT/Library/PreferenceBundles/NoMoreStupidPopUps.bundle/NoMoreStupidPopUps"
+ARMV7_PREFERENCE="$ARMV7_LAYOUT/Library/PreferenceBundles/NoMoreStupidPopUps.bundle/NoMoreStupidPopUps"
+mkdir -p "$UNIVERSAL_DIR"
 
 xcrun lipo -create \
-    "$ARMV7_LAYOUT/Library/MobileSubstrate/DynamicLibraries/NoMoreStupidPopUps.dylib" \
+    "$ARMV7_DYLIB" \
     "$ARM64_DYLIB" \
-    -output "$ARM64_DYLIB.universal"
-mv "$ARM64_DYLIB.universal" "$ARM64_DYLIB"
+    -output "$UNIVERSAL_DIR/NoMoreStupidPopUps.dylib"
 
 xcrun lipo -create \
-    "$ARMV7_LAYOUT/Library/PreferenceBundles/NoMoreStupidPopUps.bundle/NoMoreStupidPopUps" \
+    "$ARMV7_PREFERENCE" \
     "$ARM64_PREFERENCE" \
-    -output "$ARM64_PREFERENCE.universal"
-mv "$ARM64_PREFERENCE.universal" "$ARM64_PREFERENCE"
+    -output "$UNIVERSAL_DIR/NoMoreStupidPopUps"
+
+cp "$UNIVERSAL_DIR/NoMoreStupidPopUps.dylib" "$ARMV7_DYLIB"
+cp "$UNIVERSAL_DIR/NoMoreStupidPopUps.dylib" "$ARM64_DYLIB"
+cp "$UNIVERSAL_DIR/NoMoreStupidPopUps" "$ARMV7_PREFERENCE"
+cp "$UNIVERSAL_DIR/NoMoreStupidPopUps" "$ARM64_PREFERENCE"
+
+python3 "$ROOT/package_deb.py" \
+    --layout "$ARMV7_LAYOUT" \
+    --control "$ROOT/control" \
+    --architecture iphoneos-arm \
+    --output "$ROOT/packages/ru.nikita.no-more-stupid-pop-ups_0.1.3_iphoneos-arm.deb"
 
 python3 "$ROOT/package_deb.py" \
     --layout "$ARM64_LAYOUT" \
     --control "$ROOT/control" \
     --architecture iphoneos-arm64 \
-    --output "$ROOT/packages/ru.nikita.no-more-stupid-pop-ups_0.1.2_iphoneos-arm64.deb"
+    --output "$ROOT/packages/ru.nikita.no-more-stupid-pop-ups_0.1.3_iphoneos-arm64.deb"
