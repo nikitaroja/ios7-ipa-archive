@@ -73,10 +73,10 @@ python3 "$ROOT/package_deb.py" \
     --layout "$ARMV7_LAYOUT" \
     --control "$ROOT/control" \
     --architecture iphoneos-arm \
-    --output "$ROOT/packages/ru.nikita.no-more-stupid-pop-ups_0.2.0_iphoneos-arm.deb"
+    --output "$ROOT/packages/ru.nikita.no-more-stupid-pop-ups_0.2.1_iphoneos-arm.deb"
 
 python3 "$ROOT/package_deb.py" \
     --layout "$ARM64_LAYOUT" \
     --control "$ROOT/control" \
     --architecture iphoneos-arm64 \
-    --output "$ROOT/packages/ru.nikita.no-more-stupid-pop-ups_0.2.0_iphoneos-arm64.deb"
+    --output "$ROOT/packages/ru.nikita.no-more-stupid-pop-ups_0.2.1_iphoneos-arm64.deb"

@@ -205,8 +205,10 @@ static void NMAddApplicationsFromDirectory(NSMutableArray *entries,
 
     NSDictionary *preferences = [NSDictionary dictionaryWithObject:identifiers
         forKey:@"BlockedBundleIDs"];
-    [preferences writeToFile:@"/var/mobile/Library/Preferences/ru.nikita.no-more-stupid-pop-ups.plist"
-                  atomically:YES];
+    if (![preferences writeToFile:@"/var/mobile/Library/Preferences/ru.nikita.no-more-stupid-pop-ups.plist"
+                        atomically:YES]) {
+        NSLog(@"No More Stupid Pop-ups: unable to write the shared preferences file.");
+    }
 }
 
 - (void)dealloc {
